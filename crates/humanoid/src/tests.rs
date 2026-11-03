@@ -52,6 +52,19 @@ fn close(a: DQuat, b: DQuat) {
 }
 
 #[test]
+fn utf8_bom_before_yaml_directive_is_supported() {
+    let plain = fixture("Spine Front-Back");
+    let with_bom = format!("\u{feff}{plain}");
+    let a = parse_clip(&plain).unwrap();
+    let b = parse_clip(&with_bom).unwrap();
+    assert_eq!(a.name, b.name);
+    assert_eq!(
+        a.sample("Spine Front-Back", 1.0),
+        b.sample("Spine Front-Back", 1.0)
+    );
+}
+
+#[test]
 fn hermite_duration_step_and_endpoints() {
     let c = parse_clip(&fixture("Spine Front-Back")).unwrap();
     assert_eq!(c.sample("Spine Front-Back", 1.0), Some(0.5));

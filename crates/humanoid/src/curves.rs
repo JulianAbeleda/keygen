@@ -140,6 +140,8 @@ fn known_fields(v: &Value, names: &[&str]) -> Result<(), String> {
 }
 
 pub fn parse_clip(text: &str) -> Result<Clip, String> {
+    // Unity text assets may start with a UTF-8 BOM before the YAML directive.
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     if text.len() > 64 * 1024 * 1024 {
         return Err("clip exceeds 64 MiB".into());
     }
