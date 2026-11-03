@@ -6,3 +6,6 @@ local-references/
 /local/
 /artifacts/
 scripts/private/__pycache__/
+
+# Python Blender adapters and code-generation helpers.
+__pycache__/

@@ -10,6 +10,14 @@ composes a frame, renders timed text, outlined menu text, and transitions,
 accepts keyboard and pointer input, writes headless PNG output, and opens a
 native window.
 
+## Humanoid animation conversion
+
+`keygen-motion` converts a bounded subset of Unity text humanoid `.anim` clips
+into reference-skeleton motion JSON without Unity. A Blender reader supports
+retargeting. Body/root and IK goals are preserved but not applied; this is
+currently suitable for testing upper-body gestures, not full Mecanim playback.
+See [supported inputs, commands and limitations](docs/humanoid-motion.md).
+
 ## Honest compatibility boundary
 
 KeyGen does **not** compile arbitrary Unity projects or Unity C# assemblies.

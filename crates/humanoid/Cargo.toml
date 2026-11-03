@@ -1,0 +1,18 @@
+[package]
+name = "keygen-humanoid"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT AND Apache-2.0"
+repository.workspace = true
+description = "Editor-free, bounded humanoid muscle animation conversion"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng = "=0.10.0"
+glam = { version = "=0.29.3", features = ["serde"] }
+
+[[bin]]
+name = "keygen-motion"
+path = "src/main.rs"
