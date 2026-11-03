@@ -260,6 +260,7 @@ fn validate_dimensions(width: usize, height: usize) -> Result<(), String> {
     Ok(())
 }
 
+#[cfg(any(target_os = "macos", test))]
 fn top_left_frame(
     x: f64,
     bottom: f64,
