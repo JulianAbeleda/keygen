@@ -577,18 +577,13 @@ pub enum LifecycleEvent {
     Closed,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub enum LifecycleState {
+    #[default]
     Active,
     Inactive,
     Terminating,
     Closed,
-}
-
-impl Default for LifecycleState {
-    fn default() -> Self {
-        Self::Active
-    }
 }
 
 impl LifecycleState {
