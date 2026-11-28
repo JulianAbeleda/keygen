@@ -223,8 +223,14 @@ pub fn run<A: Application>(mut app: A, policy: WindowPolicy) -> Result<(), Strin
     let mut active_policy = policy;
     let mut window = create_window(&active_policy, pending_input.clone())?;
     let mut text_input: Option<keygen_macos::TextInput> = None;
+    // Explicit presentation is the macOS default: minifb's MTKView is paused and draws only when a frame is
+    // presented. In minifb's own timed mode the view re-uploads the last frame to the GPU at display rate for
+    // as long as the window lives, changed or not: about 15% of a core for a window at rest at 60 ticks
+    // (Tensoh and the Arkey launcher, 2026-11-28), 0.3% in this mode. NP-010 kept timed mode only because
+    // explicit mode did not make navigation smoother; it was never weighed for the idle cost.
+    // KEYGEN_TIMED_PRESENT=1 restores timed mode.
     let manual_presentation =
-        cfg!(target_os = "macos") && std::env::var("KEYGEN_MANUAL_PRESENT").as_deref() == Ok("1");
+        cfg!(target_os = "macos") && std::env::var("KEYGEN_TIMED_PRESENT").as_deref() != Ok("1");
     if manual_presentation {
         keygen_macos::enable_explicit_presentation()?;
         window.set_target_fps(0);
