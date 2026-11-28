@@ -194,11 +194,9 @@ impl FileBrowserState {
                 self.pending_delete = None;
             }
             AppAction::Cancel => self.pending_delete = None,
-            AppAction::Back => {
-                if self.directory != "/" {
-                    self.directory = "/".into();
-                    self.refresh(fs);
-                }
+            AppAction::Back if self.directory != "/" => {
+                self.directory = "/".into();
+                self.refresh(fs);
             }
             _ => {}
         }
@@ -399,10 +397,8 @@ impl VmState {
             AppAction::Search(command) => {
                 self.output.push(format!("{}:{}", self.seed, command));
             }
-            AppAction::Reset => {
-                if unlocks.allows("vm-reset") {
-                    self.reset_pending = true;
-                }
+            AppAction::Reset if unlocks.allows("vm-reset") => {
+                self.reset_pending = true;
             }
             AppAction::Confirm if self.reset_pending => {
                 self.output.clear();
